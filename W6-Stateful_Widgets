@@ -1,0 +1,40 @@
+# Fix Flutter Setup Issues
+
+## Issue 1: Android cmdline-tools Missing
+
+### Option A: Install via Android Studio (Recommended)
+1. Open **Android Studio**
+2. Go to **File** → **Settings** (or **Android Studio** → **Preferences** on Mac)
+3. Navigate to **Appearance & Behavior** → **System Settings** → **Android SDK**
+4. Click on the **SDK Tools** tab
+5. Check the box for **Android SDK Command-line Tools (latest)**
+6. Click **Apply** and let it install
+7. After installation, close Android Studio
+
+### Option B: Manual Installation
+1. Download command-line tools from: https://developer.android.com/studio#command-line-tools-only
+2. Extract the zip file
+3. Create the directory structure: `%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest`
+4. Move the extracted contents into the `latest` folder
+5. Set environment variable `ANDROID_HOME` to `%LOCALAPPDATA%\Android\Sdk`
+6. Add to PATH: `%ANDROID_HOME%\cmdline-tools\latest\bin`
+
+## Issue 2: Visual Studio C++ Components Missing
+
+1. Open **Visual Studio Installer** (search for it in Start Menu)
+2. Click **Modify** on your Visual Studio Community 2022 installation
+3. Make sure **Desktop development with C++** workload is checked
+4. Under **Individual components**, ensure these are selected:
+   - **MSVC v142 - VS 2019 C++ x64/x86 build tools** (or latest version)
+   - **C++ CMake tools for Windows**
+   - **Windows 10 SDK** (or Windows 11 SDK)
+5. Click **Modify** to install the components
+6. Restart your computer after installation
+
+## After Fixing Both Issues
+
+1. Open a new PowerShell/Command Prompt window
+2. Run: `flutter doctor`
+3. Run: `flutter doctor --android-licenses` (accept all licenses by typing 'y')
+4. Verify everything is green: `flutter doctor -v`
+

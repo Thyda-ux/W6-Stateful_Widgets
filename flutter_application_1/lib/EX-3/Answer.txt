@@ -1,0 +1,5 @@
+Q1 – What type of state do you need to keep?
+You need to keep track of which image is currently being displayed. So you need an integer variable that stores the index of the current image in the images list. Like currentIndex = 0 for the first image, 1 for the second, etc.
+
+Q2 – Which widget will you wrap into your stateful widget?
+You wrap the Scaffold widget. The Scaffold has both the AppBar with the navigation buttons and the body with the Image widget. Both need access to the same state (the current index) so they can work together - the buttons change the index and the image displays based on that index.
